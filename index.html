@@ -5,16 +5,24 @@
 <title>Vóley de salón</title>
 <meta name="claude:search" content="Juego de voleibol 3D en el navegador, en 1v1, 2v2 y 3v3, con bots o con amigos. Se recibe, coloca, remata, bloquea y se lanza en plancha en un pabellón luminoso con muñecos cabezones de aire retro de consola. Se juega con teclado y ratón o con dos pulgares en el móvil. Volleyball sports game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vóley">
+<meta name="theme-color" content="#1f9fdc">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap">
-  <script type="module" crossorigin src="./assets/index-b3ob89C4.js"></script>
+  <script type="module" crossorigin src="./assets/index-DuASTNH7.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-i6kZ13x2.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DyA89hJl.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BzG2mdAD.css">
 </head>
 <body>
 <canvas id="stage" aria-label="Pista de voleibol"></canvas>
 
 <div id="hud" hidden>
   <div id="board"><span class="side a"><i id="na">Tú</i><b id="sa">0</b></span><span id="note">A 15</span><span class="side b"><b id="sb">0</b><i id="nb">Bot</i></span></div>
+  <button id="hudfull" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path class="out" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="in" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
   <button id="pause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   <p id="tip" role="status"></p>
   <div id="power"><i></i></div>
@@ -25,7 +33,7 @@
 <p id="shout" aria-live="polite"></p>
 
 <main id="menu">
-  <section>
+  <section id="card">
     <h1 id="title">Vóley de salón</h1>
     <p id="sub">A 15 puntos, contra bots o con amigos.</p>
 
@@ -54,10 +62,14 @@
       <label class="field">O entra con un código<input id="joincode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="5 letras"></label>
       <button id="join" type="submit" class="ghost">Entrar en la sala</button>
     </form>
+    <div id="p-look" hidden>
+      <div id="steps"></div>
+      <div class="row"><button id="dice">Al azar</button><button id="done" class="main">Listo</button></div>
+    </div>
     <p id="msg" role="alert"></p>
 
     <button id="play" class="big">Jugar</button>
-    <div class="row"><button id="friends">Con amigos</button><button id="quit" hidden>Salir</button><button id="mute" aria-pressed="false">Sonido: sí</button></div>
+    <div class="row" id="more"><button id="friends">Con amigos</button><button id="avatar">Mi personaje</button><button id="full">Pantalla completa</button><button id="quit" hidden>Salir</button><button id="mute" aria-pressed="false">Sonido: sí</button></div>
     <dl id="help"></dl>
   </section>
 </main>
